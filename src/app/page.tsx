@@ -1,12 +1,13 @@
 import { Metadata } from "next";
-import HeroBanner from "./_components/HeroBanner";
-import FeatureRow from "./_components/FeatureRow";
-import HowItWorksSection from "./_components/HowItWorksSection";
-import AboutSection from "./_components/AboutSection";
-import TechStackSection from "./_components/TechStackSection";
-import FaqSection from "./_components/FaqSection";
-import LandingFooter from "./_components/LandingFooter";
-import LandingPageGsapAnimation from "./_components/LandingPageGsapAnimation";
+import HeroBanner from "./_components/landing/HeroBanner";
+import FeatureRow from "./_components/landing/FeatureRow";
+import HowItWorksSection from "./_components/landing/HowItWorksSection";
+import AboutSection from "./_components/landing/AboutSection";
+import TechStackSection from "./_components/landing/TechStackSection";
+import FaqSection from "./_components/landing/FaqSection";
+import LandingFooter from "./_components/landing/LandingFooter";
+
+import LandingPageGsapAnimation from "./_components/landing/LandingPageGsapAnimation";
 
 export const metadata: Metadata = {
 	title: "Welcome to YTB NoteBook",
