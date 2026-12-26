@@ -9,7 +9,6 @@ import { Note } from "../../../../../generated/prisma";
 import CollectionBadgeList from "../../_components/CollectionBadgeList";
 import { Group, Panel, Separator, usePanelRef } from "react-resizable-panels";
 import { usePathname } from "next/navigation";
-import { Toaster } from "react-hot-toast";
 const _ = require("lodash"); // for throttle purpose
 const VideoDetailView = ({
 	userId,
@@ -83,7 +82,6 @@ const VideoDetailView = ({
 					maxSize="80%"
 					minSize="20%"
 				>
-					<Toaster />
 					<div className="flex flex-col w-full h-full gap-1 overflow-y-auto">
 						<VideoPlayer
 							videoId={video.videoId}

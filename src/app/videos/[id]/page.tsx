@@ -5,7 +5,6 @@ import requireSession from "../../../../lib/requireSession";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import VideoDetailView from "./_components/VideoDetailView";
-import { Toaster } from "react-hot-toast";
 
 // helper function to fetch video details by id for the authenticated user
 // https://www.slingacademy.com/article/next-js-how-to-set-page-title-and-meta-description/#static-title-and-meta-description
@@ -52,8 +51,6 @@ export default async function VidViewPage({
 			<div className="flex min-h-screen">
 				<Sidebar currentPath="/videos" />
 				<main className="flex-1 min-w-0 h-dvh flex flex-col p-1">
-					<Toaster />
-
 					<VideoDetailView
 						userId={userId}
 						video={video}

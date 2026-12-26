@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import { ThemeProviders } from "./themeProvider";
+import { NetworkStatusProvider } from "../_components/NetworkStatusProvider";
 
 const geistSans = Geist({
 	variable: "--font-geist-sans",
@@ -33,7 +34,9 @@ export default function RootLayout({
 			suppressHydrationWarning
 		>
 			<body className="min-h-full flex flex-col" suppressHydrationWarning>
-				<ThemeProviders>{children}</ThemeProviders>
+				<ThemeProviders>
+					<NetworkStatusProvider>{children}</NetworkStatusProvider>
+				</ThemeProviders>
 				<Analytics />
 				<SpeedInsights />
 			</body>
