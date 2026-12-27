@@ -9,7 +9,7 @@ import {
 	useState,
 	type ReactNode,
 } from "react";
-import { Toaster, toast } from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import {
 	ConnectivityMonitor,
 	type ConnectivityStatus,
@@ -113,7 +113,6 @@ export function NetworkStatusProvider({ children }: { children: ReactNode }) {
 	return (
 		<NetworkStatusContext.Provider value={status}>
 			{children}
-			<Toaster />
 		</NetworkStatusContext.Provider>
 	);
 }

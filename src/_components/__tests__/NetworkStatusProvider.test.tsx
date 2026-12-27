@@ -17,7 +17,6 @@ vi.mock("is-online", () => ({
 }));
 
 vi.mock("react-hot-toast", () => ({
-	Toaster: () => null,
 	toast: {
 		error: mocks.toastError,
 		success: mocks.toastSuccess,

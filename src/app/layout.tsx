@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { Toaster } from "react-hot-toast";
 import "./globals.css";
 import { ThemeProviders } from "./themeProvider";
 import { NetworkStatusProvider } from "../_components/NetworkStatusProvider";
@@ -36,6 +37,8 @@ export default function RootLayout({
 			<body className="min-h-full flex flex-col" suppressHydrationWarning>
 				<ThemeProviders>
 					<NetworkStatusProvider>{children}</NetworkStatusProvider>
+					{/* default toaster */}
+					<Toaster />
 				</ThemeProviders>
 				<Analytics />
 				<SpeedInsights />
