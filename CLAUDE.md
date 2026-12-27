@@ -13,6 +13,8 @@ npm run dev          # Start dev server (localhost:3000)
 npm run build        # Build for production
 npm start            # Start production server
 npm run lint         # Run ESLint
+npm test             # Run Vitest unit tests once
+npm run test:watch   # Run Vitest in watch mode
 npm run seed         # Seed database (npx prisma db seed)
 npm run clean:demo   # Delete expired anonymous demo accounts (isAnonymous users older than 45 min)
 npx prisma studio    # Open Prisma Studio (GUI for database)
@@ -20,7 +22,7 @@ npx prisma migrate dev --name <name>  # Create migration
 npx prisma db push   # Apply schema changes (dev only)
 ```
 
-There is no test suite configured in this repo.
+Unit tests use Vitest with jsdom and Testing Library. They live in `__tests__` directories and target pure modules and client components; Vitest does not support async Server Components.
 
 ## Important Notes
 
@@ -101,6 +103,7 @@ See `node_modules/next/dist/docs/` — this version has breaking changes in APIs
 - `ModalSkeleton.tsx` — Reusable modal wrapper using HTML `<dialog>` element
 - `pagination.tsx` — Pagination controls
 - `SignOutButton.tsx` — Sign-out action button
+- `NetworkStatusProvider.tsx` — Global internet-status provider mounted in the root layout; wraps `is-online` checks, exposes `useNetworkStatus()`, and owns the offline/back-online toast
 - `src/app/themeProvider.tsx` — `ThemeProviders` wrapper using `next-themes`; sets `data-theme` attribute (light: "retro", dark: "business"); prevents theme flash on load
 
 ### Rich Text Editor (`src/_components/RichTextEditor/`)
@@ -207,6 +210,7 @@ Unauthenticated, instant "live demo" — no sign-in required, backed by better-a
   - `NOTE_COLORS` — Predefined color palette for notes (gray, blue, green, yellow, red)
 - **Note content flattening** (`utils/tiptapToText.ts`):
   - `tiptapToText(doc)` — Flattens Tiptap JSON to plain text (whitespace-joined, collapsed) for storage in `Note.contentText`, which powers note search
+- **Connectivity monitor** (`utils/connectivityMonitor.ts`): `ConnectivityMonitor` — React/browser-independent state machine and timer scheduler for internet checks; used by `NetworkStatusProvider`
 - **React Hook Form**: Used for form management (register, Controller, watch, handleSubmit)
 - **React Select**: Multi-select dropdown (collection selection in AddVideoForm)
 - **Lodash**: throttle/debounce for video playback, scroll, and search input

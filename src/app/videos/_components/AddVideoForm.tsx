@@ -6,7 +6,7 @@ import { fetchYouTubeTitle } from "../../../../utils/youtubeFetchTitleServerSide
 import { useEffect, useContext, useState } from "react";
 import { AddVideoButtonContext } from "./AddVideoButton";
 import Select from "react-select";
-import { Toaster, toast } from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import Link from "next/link";
 import {
 	RotateCcw,
@@ -128,8 +128,6 @@ export default function AddVideoForm({ userId }: { userId: string }) {
 	// ------------------ HTML form ------------------
 	return (
 		<>
-			<Toaster />
-
 			{/* Existing video link - outside form, no form context */}
 			{showDetailForm && YouTubeIdToAdd.current && foundExistingVid.current && (
 				<div className="space-y-4 m-3">

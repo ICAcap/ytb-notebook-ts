@@ -7,7 +7,6 @@
 
 import { Metadata } from "next";
 import { cookies } from "next/headers";
-import { Toaster } from "react-hot-toast";
 import { auth } from "../../../lib/auth";
 import { demoAccessRateLimit } from "../../../utils/ratelimiter";
 import { DEMO_VISITOR_COOKIE } from "../../../middleware";
@@ -107,7 +106,6 @@ export default async function DemoPage() {
 
 	return (
 		<div className="h-dvh flex flex-col p-1">
-			<Toaster />
 			{result.ok ? (
 				<VideoDetailView
 					userId={result.userId}

@@ -12,7 +12,6 @@ import {
 } from "../../../lib/dbTableAction/videoTableAction";
 import { getNoteCountsByVideoIds } from "../../../lib/dbTableAction/noteTableAction";
 import { Suspense } from "react";
-import { Toaster } from "react-hot-toast";
 
 const PAGE_SIZE = 20;
 
@@ -56,7 +55,6 @@ export default async function VideoPage({
 
 	return (
 		<div className="flex min-h-screen">
-			<Toaster />
 			<Sidebar currentPath="/videos" />
 
 			<main className="flex-1 min-w-0 p-3">

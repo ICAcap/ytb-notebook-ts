@@ -5,7 +5,6 @@ import { getUserCollectionInfos } from "../../../lib/dbTableAction/collectionTab
 import AddCollectionButton from "./_components/AddCollectionButton";
 import CollectionContextProvider from "./_components/CollectionContextProvider";
 import CollectionGrid from "./_components/CollectionGrid";
-import { Toaster } from "react-hot-toast";
 
 export const metadata: Metadata = {
 	title: "Collections",
@@ -20,7 +19,6 @@ export default async function CollectionPage() {
 
 	return (
 		<CollectionContextProvider userId={userId}>
-			<Toaster />
 			<div className="flex min-h-screen">
 				<Sidebar currentPath="/collection" />
 				<main className="flex-1 min-w-0 p-3 md:p-6">
